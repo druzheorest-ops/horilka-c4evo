@@ -1,0 +1,7 @@
+{
+  "name": "horilka-site-build",
+  "private": true,
+  "description": "Builds the static site from the design mockup (tools/Main.dc.html).",
+  "scripts": { "build": "node convert.js Main.dc.html .." },
+  "dependencies": { "htmlparser2": "^9.1.0", "preact": "^10.24.0" }
+}
