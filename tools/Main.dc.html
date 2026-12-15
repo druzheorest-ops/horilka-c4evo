@@ -28,8 +28,7 @@ button{font:inherit}
 </a>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px">
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; font-weight: 500">
-<a href="#changes" style="text-decoration: none; padding: 10px 0">What changed</a>
-<a href="#demo" style="text-decoration: none; padding: 10px 0">Demo</a>
+<a href="#flash" style="text-decoration: none; padding: 10px 0">Flash online</a>
 <a href="#release" style="text-decoration: none; padding: 10px 0">Release notes</a>
 <a href="#roadmap" style="text-decoration: none; padding: 10px 0">Roadmap</a>
 <a href="#download" style="text-decoration: none; padding: 10px 0">Downloads</a>
@@ -50,344 +49,71 @@ button{font:inherit}
 
 <section id="top" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 999 1 540px; min-width: 0">
-<p style="margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent)">Free, unofficial custom firmware · 2.0.0.101 out now</p>
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent)">Free, unofficial custom firmware · 2.0.0.103 out now</p>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.04; letter-spacing: -0.025em; font-weight: 700">Your ISDT C4 EVO, with the rough edges filed off.</h1>
-<p style="margin: 24px 0 0; font-size: 19px; color: var(--muted); max-width: 600px">Horilka custom firmware is a thought through, careful update to ISDT's 2.0.0.6 version. Autostart works again, 1.5V Li-ion cells get a proper 5.0 V charge and an energy readout, and cycle counts go down to 1. Everything else behaves exactly like stock.</p>
+<p style="margin: 24px 0 0; font-size: 19px; color: var(--muted)">Horilka custom firmware is a careful, thought-through update to ISDT's 2.0.0.6. It fixes three ways stock can mistreat a cell: 1.5V Li-ion cells were driven at up to 6.2V, above their limit, and now charge at a safe 5.0V; a worn NiMH could be misread as Li-ion and pushed at dangerous voltage, and now stays NiMH; and the fixed 60 °C slot cut-off can trip too late, so you can set a lower one. Beyond safety, it also adds new features and sharpens existing ones.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px">
-<a href="#download" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: var(--accent); color: var(--accentInk); border-radius: 10px; text-decoration: none; font-weight: 600">Download 2.0.0.101</a>
-<a href="https://ko-fi.com/horilka" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; background: transparent; color: var(--ink); border: 1px solid var(--line2); border-radius: 10px; text-decoration: none; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M11 3v2M14 3v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Support on Ko-fi</a>
-<a href="#demo" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: transparent; color: var(--ink); border: 1px solid var(--line2); border-radius: 10px; text-decoration: none; font-weight: 600">See it in action</a>
+<a href="#flash" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 24px; background: var(--accent); color: var(--accentInk); border-radius: 10px; text-decoration: none; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>Flash online</a>
+<a href="#download" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: transparent; color: var(--ink); border: 1px solid var(--line2); border-radius: 10px; text-decoration: none; font-weight: 600">Download 2.0.0.103</a>
+<a href="https://ko-fi.com/horilka" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; background: transparent; color: var(--ink); border: 1px solid var(--line2); border-radius: 10px; text-decoration: none; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M11 3v2M14 3v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Support me on Ko-fi</a>
 </div>
 <p style="margin: 16px 0 0; font-size: 15px; color: var(--muted)"><strong style="color: var(--accent)">Free.</strong> No price, no account, no credits, no sign-up.</p>
 </div>
 <aside aria-label="Selected firmware" style="flex: 1 1 340px; background: #070A0C; color: #E6ECE9; border: 1px solid #263036; border-radius: 16px; padding: 24px; font-family: 'JetBrains Mono', monospace; font-size: 14px">
-<p style="margin: 0 0 10px; font-family: Inter, sans-serif; font-size: 13px; color: #B7C1BC">Show the site for firmware</p>
-<div role="radiogroup" aria-label="Firmware version" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 20px">
-<sc-for list="{{vers}}" as="v" hint-placeholder-count="3">
-<button type="button" role="radio" aria-checked="{{v.on}}" onClick="{{v.pick}}" style="min-height: 52px; border-radius: 10px; cursor: pointer; font-family: Inter, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; {{v.darkStyle}}"><span style="font-weight: 600; font-size: 14px">{{v.num}}</span><span style="font-size: 11px; opacity: 0.8">{{v.tag}}</span></button>
-</sc-for>
-</div>
 <div style="color: #5EE0B8; font-size: 13px; margin-bottom: 8px">SYSTEM INFO</div>
 <div style="font-size: 19px; color: #FFFFFF; margin-bottom: 18px">{{V.os}}</div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px">
 <div><div style="color: #9AA5A0">Firmware</div><div>{{V.name}}</div></div>
 <div><div style="color: #9AA5A0">Status</div><div>{{V.status}}</div></div>
+<div><div style="color: #9AA5A0">Released</div><div>{{V.date}}</div></div>
 <div><div style="color: #9AA5A0">Based on</div><div>ISDT 2.0.0.6</div></div>
 <div><div style="color: #9AA5A0">File</div><div style="font-size: 12px; word-break: break-all">{{V.file}}</div></div>
 </div>
 </aside>
 </section>
 
-<section aria-labelledby="who" style="background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
-<div style="max-width: 1160px; margin: 0 auto; padding: 56px 24px">
-<h2 id="who" style="margin: 0 0 28px; font-family: 'Space Grotesk', sans-serif; font-size: 32px; letter-spacing: -0.01em">Who it's for</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
-<div style="border: 1px solid var(--line); border-radius: 14px; padding: 24px">
-<h3 style="margin: 0 0 8px; font-size: 19px">Everyday AA and AAA users</h3>
-<p style="margin: 0; color: var(--muted)">Drop a cell in and walk away: the charger starts on its own after the beeps, like it used to. Cycle a tired NiMH cell 1, 2 or 3 times instead of 5.</p>
-</div>
-<div style="border: 1px solid var(--line); border-radius: 14px; padding: 24px">
-<h3 style="margin: 0 0 8px; font-size: 19px">Flashlight hobbyists</h3>
-<p style="margin: 0; color: var(--muted)">1.5V Li-ion cells are charged at a steady 5.0 V instead of whatever the supply allows, and the screen shows real voltage, current and energy in mWh.</p>
-</div>
-<div style="border: 1px dashed var(--line2); border-radius: 14px; padding: 24px; background: var(--surface2)">
-<h3 style="margin: 0 0 8px; font-size: 19px; color: var(--muted)">Mini 4WD racers <span style="font-size: 13px; font-weight: 600; color: var(--chipInk); background: var(--chip); border-radius: 6px; padding: 2px 8px; margin-left: 6px; vertical-align: 2px">Later</span></h3>
-<p style="margin: 0; color: var(--muted)">Hold voltages and cell matching are on the roadmap, after everything else.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section id="changes" aria-labelledby="changes-h" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px">
-<h2 id="changes-h" style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 32px; letter-spacing: -0.01em">What each version changes</h2>
-<p style="margin: 0 0 28px; color: var(--muted); max-width: 720px">Stock ISDT 2.0.0.6 against both Horilka releases. The highlighted column is the version picked above. Each change is a small patch; charging of every other chemistry is untouched.</p>
-<div style="overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface)">
-<table style="width: 100%; min-width: 820px; border-collapse: collapse; font-size: 15px">
-<thead>
-<tr style="background: var(--surface2); text-align: left">
-<th scope="col" style="padding: 14px 18px; width: 19%">Area</th>
-<sc-for list="{{colHeads}}" as="h" hint-placeholder-count="3">
-<th scope="col" style="padding: 14px 18px; width: 27%; {{h.style}}">{{h.t}}</th>
-</sc-for>
-</tr>
-</thead>
-<tbody>
-<sc-for list="{{changeRows}}" as="r" hint-placeholder-count="7">
-<tr style="border-top: 1px solid var(--line)">
-<th scope="row" style="padding: 14px 18px; text-align: left; font-weight: 600; vertical-align: top">{{r.area}}</th>
-<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="3">
-<td style="padding: 14px 18px; vertical-align: top; {{c.style}}">{{c.t}}</td>
-</sc-for>
-</tr>
-</sc-for>
-</tbody>
-</table>
-</div>
-</section>
-
-<section id="demo" aria-labelledby="demo-h" style="background: var(--surface2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<section id="flash" aria-labelledby="flash-h" style="background: var(--surface2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
 <div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px">
-<h2 id="demo-h" style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 32px; letter-spacing: -0.01em">See it in action</h2>
-<p style="margin: 0 0 20px; color: var(--muted); max-width: 780px">Drawn to scale from the official C4 EVO manual, with the menus decoded from the firmware itself. Pick a firmware, pick a cell and tap a slot. Readings are simulated and sped up about 90 times.</p>
-<div role="radiogroup" aria-label="Firmware in the demo" style="display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px; margin-bottom: 28px">
-<sc-for list="{{vers}}" as="v" hint-placeholder-count="3">
-<button type="button" role="radio" aria-checked="{{v.on}}" onClick="{{v.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 9px; border: 0; cursor: pointer; font-weight: 600; {{v.style}}">{{v.label}}</button>
-</sc-for>
+<h2 id="flash-h" style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 32px; letter-spacing: -0.01em">Flash online</h2>
+<p style="margin: 0 0 24px; color: var(--muted); max-width: 820px">Flash the firmware straight from your browser over USB — no software to install. Connect the charger, pick a version (or load your own .fwd) and flash. The flasher runs right here on the page.</p>
+<div style="border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #0C0F11">
+<iframe src="flash.html" title="Horilka C4 EVO web flasher" allow="hid; usb" style="width: 100%; height: 1040px; border: 0; display: block"></iframe>
 </div>
-
-<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
-
-<div style="flex: none; max-width: 100%; overflow-x: auto">
-<div style="width: 362px; height: 472px; overflow: hidden">
-<div style="transform: scale(0.5); transform-origin: 0 0; position: relative; width: 724px; height: 944px; border-radius: 64px; background: linear-gradient(160deg, #34383B, #1C1E20 55%, #151718); box-shadow: inset 0 2px 0 #4A4F53">
-
-<div style="position: absolute; left: 31px; top: 31px; width: 662px; height: 378px; border-radius: 36px; background: #0A0B0C; box-shadow: inset 0 1px 0 #2A2E31"></div>
-<span style="position: absolute; left: 66px; top: 46px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-style: italic; font-size: 20px; color: #E53935; letter-spacing: 0.02em">iSDT</span>
-<span style="position: absolute; left: 496px; top: 40px; font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 34px; color: #F2F2F2; line-height: 1">C4<span style="font-size: 15px; font-weight: 400; margin-left: 3px; vertical-align: 14px">evo</span></span>
-
-<div role="img" aria-label="{{screenLabel}}" style="position: absolute; left: 63px; top: 79px; width: 384px; height: 288px; overflow: hidden; border-radius: 3px; box-shadow: 0 0 0 3px #000">
-<div style="width: 320px; height: 240px; transform: scale(1.2); transform-origin: 0 0; font-family: 'Noto Sans', sans-serif; background: var(--sbg); color: var(--stx); display: flex; flex-direction: column; overflow: hidden; {{screenVars}}">
-
-<sc-if value="{{scr.standby}}" hint-placeholder-val="{{true}}">
-<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
-<span style="font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 64px; line-height: 1">C4<span style="font-size: 24px; font-weight: 400; margin-left: 4px; vertical-align: 30px">evo</span></span>
-<span style="font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 15px; color: #5A57FF; letter-spacing: 0.04em">{{V.logo}}</span>
-</div>
-</sc-if>
-
-<sc-if value="{{scr.overview}}" hint-placeholder-val="{{false}}">
-<div style="flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--sline)">
-<sc-for list="{{ov}}" as="o" hint-placeholder-count="4">
-<div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding: 10px 0 8px; border-right: 1px solid var(--sline)">
-<div style="width: 32px; height: 120px; border-radius: 16px; background: var(--strack); display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden">
-<div style="width: 32px; border-radius: 16px; display: flex; justify-content: center; align-items: flex-start; padding-top: 4px; box-sizing: border-box; {{o.fill}}">
-<sc-if value="{{o.dot}}" hint-placeholder-val="{{false}}">
-<div style="width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; {{o.dotStyle}}">
-<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="{{o.glyph}}" fill="#FFFFFF"></path></svg>
-</div>
-</sc-if>
-</div>
-</div>
-<span style="font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 14px; margin-top: 4px">{{o.chem}}</span>
-<span style="font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.01em">{{o.time}}</span>
-</div>
-</sc-for>
-</div>
-</sc-if>
-
-<sc-if value="{{scr.overviewH}}" hint-placeholder-val="{{false}}">
-<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 0 12px">
-<sc-for list="{{ov}}" as="o" hint-placeholder-count="2">
-<div style="display: flex; align-items: center; gap: 10px">
-<div style="flex: 1; height: 34px; border-radius: 17px; background: var(--strack); overflow: hidden; display: flex">
-<div style="height: 34px; border-radius: 17px; display: flex; justify-content: flex-end; align-items: center; padding-right: 5px; box-sizing: border-box; {{o.fillW}}">
-<sc-if value="{{o.dot}}" hint-placeholder-val="{{false}}">
-<div style="width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; {{o.dotStyle}}">
-<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="{{o.glyph}}" fill="#FFFFFF"></path></svg>
-</div>
-</sc-if>
-</div>
-</div>
-<div style="width: 72px; display: flex; flex-direction: column; font-family: 'Roboto Condensed', sans-serif; font-weight: 700">
-<span style="font-size: 14px">{{o.chem}}</span>
-<span style="font-size: 15px">{{o.time}}</span>
-</div>
-</div>
-</sc-for>
-</div>
-</sc-if>
-
-<sc-if value="{{scr.detail}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; justify-content: space-between; align-items: center; height: 24px; padding: 0 8px; border-bottom: 1px solid var(--sline); font-size: 13px; font-weight: 600">
-<span>{{det.title}}</span>
-<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="{{det.glyph}}" fill="currentColor"></path></svg>
-</div>
-<div style="flex: 1; padding: 4px 8px; display: flex; flex-direction: column; gap: 3px; overflow: hidden">
-<sc-for list="{{det.rows}}" as="d" hint-placeholder-count="3">
-<div style="display: flex; align-items: center; gap: 7px; height: 22px; font-size: 13px">
-<span style="width: 15px; height: 15px; border-radius: 3px; display: inline-flex; align-items: center; justify-content: center; flex: none; background: {{d.col}}">
-<svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="{{d.ic}}" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-</span>
-<span>{{d.text}}</span>
-</div>
-</sc-for>
-<sc-if value="{{det.graph}}" hint-placeholder-val="{{true}}">
-<div style="flex: 1; min-height: 40px; margin-top: 2px; background: var(--sgraph); display: flex; align-items: flex-end; border-bottom: 1px solid var(--stx)">
-<sc-for list="{{det.hist}}" as="h" hint-placeholder-count="20">
-<div style="flex: 1; background: #F26B2A; {{h.s}}"></div>
-</sc-for>
-</div>
-</sc-if>
-</div>
-</sc-if>
-
-<sc-if value="{{scr.list}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; justify-content: space-between; align-items: center; height: 24px; padding: 0 8px; background: var(--shead); font-size: 13px; font-weight: 600">
-<span>{{list.title}}</span>
-<span style="display: flex; align-items: center; gap: 6px; font-size: 11px; {{list.tagStyle}}">{{list.tag}}
-<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="{{list.icon}}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-</span>
-</div>
-<div style="flex: 1; display: flex; flex-direction: column; overflow: hidden">
-<sc-for list="{{list.rows}}" as="r" hint-placeholder-count="6">
-<div style="display: flex; align-items: center; gap: 6px; height: 23px; flex: none; padding: 0 8px; font-size: 13px; border-bottom: 1px solid var(--sline); {{r.rowStyle}}">
-<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="{{r.icon}}" fill="{{r.fill}}" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<span style="flex: 1">{{r.label}}</span>
-<span style="padding: 0 4px; border-radius: 2px; {{r.valStyle}}">{{r.value}}</span>
-</div>
-</sc-for>
-</div>
-</sc-if>
-
-<sc-if value="{{scr.info}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; align-items: center; height: 24px; padding: 0 8px; background: var(--shead); font-size: 13px; font-weight: 600">System info</div>
-<div style="flex: 1; padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; font-size: 13px">
-<span>{{V.os}}</span>
-<span style="color: var(--sdim)">HW / BL: from bootloader</span>
-<span style="color: var(--sdim)">Based on ISDT 2.0.0.6</span>
-</div>
-</sc-if>
-
-<sc-if value="{{scr.error}}" hint-placeholder-val="{{false}}">
-<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px">
-<div style="width: 30px; height: 30px; border-radius: 8px; background: #E53935; transform: rotate(45deg); display: flex; align-items: center; justify-content: center">
-<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="transform: rotate(-45deg)"><path d="M4 4l8 8M12 4l-8 8" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"></path></svg>
-</div>
-<span style="font-size: 14px">{{errText}}</span>
-</div>
-<div style="height: 26px; background: #E53935; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; letter-spacing: 2px">•••</div>
-</sc-if>
-
-<sc-if value="{{scr.bar}}" hint-placeholder-val="{{false}}">
-<div style="height: 26px; flex: none; background: var(--sbar); display: flex">
-<sc-for list="{{bar}}" as="t" hint-placeholder-count="4">
-<div style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 3px; color: {{t.col}}">
-<span style="font-size: 9px; {{t.arrow}}">◀</span>
-<sc-if value="{{t.isRing}}" hint-placeholder-val="{{true}}">
-<div style="width: 14px; height: 14px; border-radius: 50%; -webkit-mask: radial-gradient(circle, transparent 3.6px, #000 4.2px); mask: radial-gradient(circle, transparent 3.6px, #000 4.2px); {{t.ring}}"></div>
-</sc-if>
-<sc-if value="{{t.isIcon}}" hint-placeholder-val="{{false}}">
-<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="{{t.path}}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-</sc-if>
-<sc-if value="{{t.isChip}}" hint-placeholder-val="{{false}}">
-<span style="background: var(--ssel); color: var(--sbg); font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 11px; padding: 0 4px; border-radius: 3px">{{t.chip}}</span>
-</sc-if>
-<span style="font-size: 9px; {{t.arrow}}">▶</span>
-</div>
-</sc-for>
-</div>
-</sc-if>
-
-</div>
-</div>
-
-<button type="button" onClick="{{btnUp}}" aria-label="Up button" style="position: absolute; left: 520px; top: 116px; width: 64px; height: 64px; border-radius: 16px; border: 1px solid #33383C; background: linear-gradient(#22262A, #16191B); color: #9AA3A8; cursor: pointer; display: flex; align-items: center; justify-content: center">
-<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-</button>
-<button type="button" onClick="{{btnOk}}" onPointerDown="{{okDown}}" onPointerUp="{{okUp}}" onPointerLeave="{{okUp}}" onKeyDown="{{okKey}}" aria-label="Middle button. Press, or press and hold for one second. Shift and Enter also holds." style="position: absolute; left: 520px; top: 196px; width: 64px; height: 64px; border-radius: 16px; border: 1px solid #33383C; background: linear-gradient(#22262A, #16191B); color: #9AA3A8; cursor: pointer; display: flex; align-items: center; justify-content: center; touch-action: none; {{okPressed}}">
-<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"></circle></svg>
-</button>
-<button type="button" onClick="{{btnDown}}" aria-label="Down button" style="position: absolute; left: 520px; top: 276px; width: 64px; height: 64px; border-radius: 16px; border: 1px solid #33383C; background: linear-gradient(#22262A, #16191B); color: #9AA3A8; cursor: pointer; display: flex; align-items: center; justify-content: center">
-<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-</button>
-
-<div style="position: absolute; left: 63px; top: 441px; width: 598px; height: 456px; border-radius: 26px; background: #08090A; box-shadow: inset 0 6px 18px #000">
-<div style="position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: 18px; {{vLayer}}">
-<sc-for list="{{bays}}" as="b" hint-placeholder-count="4">
-<button type="button" onClick="{{b.toggle}}" aria-label="{{b.aria}}" style="position: relative; width: 120px; height: 420px; border-radius: 60px; border: 1px solid #1E2225; background: linear-gradient(90deg, #0E1012, #181B1D 50%, #0E1012); cursor: pointer; padding: 0">
-<span style="position: absolute; left: 46px; top: 8px; width: 28px; height: 10px; border-radius: 3px; background: #9EA4A8"></span>
-<span style="position: absolute; left: 0; right: 0; top: 26px; font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 22px; color: #5C676D">{{b.num}}</span>
-<span style="position: absolute; left: 40px; bottom: 8px; width: 40px; height: 14px; border-radius: 4px; background: linear-gradient(#D9B45A, #A9832E)"></span>
-<sc-if value="{{b.full}}" hint-placeholder-val="{{false}}">
-<span style="position: absolute; left: 3px; top: 13px; width: 114px; height: 394px; border-radius: 10px; display: flex; align-items: center; justify-content: center; {{b.cellStyle}}">
-<span style="position: absolute; top: -6px; left: 45px; width: 24px; height: 7px; border-radius: 3px 3px 0 0; background: #C9D1CD"></span>
-<span style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 26px; color: #FFFFFF; letter-spacing: 0.04em">{{b.label}}</span>
-</span>
-</sc-if>
-<sc-if value="{{b.empty}}" hint-placeholder-val="{{true}}">
-<span style="position: absolute; left: 0; right: 0; top: 190px; font-size: 13px; color: #6E7A80">Tap to insert</span>
-</sc-if>
-</button>
-</sc-for>
-</div>
-
-<div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px; pointer-events: none">
-<sc-for list="{{baysH}}" as="b" hint-placeholder-count="2">
-<button type="button" onClick="{{b.toggle}}" aria-label="{{b.aria}}" style="position: relative; width: 568px; height: 206px; border-radius: 100px; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; {{b.hStyle}}">
-<span style="position: absolute; left: -2px; top: 83px; width: 12px; height: 40px; border-radius: 3px; background: #9EA4A8"></span>
-<span style="position: absolute; right: -2px; top: 79px; width: 14px; height: 48px; border-radius: 4px; background: linear-gradient(90deg, #D9B45A, #A9832E)"></span>
-<span style="position: absolute; left: 24px; top: 16px; font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 22px; color: #8E9A95">{{b.num}}</span>
-<sc-if value="{{b.full}}" hint-placeholder-val="{{false}}">
-<span style="position: relative; border-radius: 14px; display: flex; align-items: center; justify-content: center; {{b.cellStyle}}">
-<span style="position: absolute; right: -7px; top: calc(50% - 14px); width: 7px; height: 28px; border-radius: 0 3px 3px 0; background: #C9D1CD"></span>
-<span style="font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 30px; color: #FFFFFF; letter-spacing: 0.04em">{{b.label}}</span>
-</span>
-</sc-if>
-<sc-if value="{{b.empty}}" hint-placeholder-val="{{true}}">
-<span style="font-size: 24px; color: #9FE9D2">{{b.hint}}</span>
-</sc-if>
-</button>
-</sc-for>
-</div>
-</div>
-</div>
-</div>
-</div>
-
-<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<div style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px">
-<p style="margin: 0 0 16px; font-size: 14px; color: var(--muted)">The bay has four upright slots (1–4) for AA, AAA and 14500, and two slots across it (5–6) for 16650 to 26700 cells. The two kinds can’t be used at the same time, because slots 5 and 6 lie over slots 1 to 4.</p>
-<p role="status" style="margin: 0 0 12px; font-size: 14px; color: var(--chip)">{{notice}}</p>
-<p style="margin: 0 0 12px; font-weight: 600">Cell in hand</p>
-<sc-for list="{{cellGroups}}" as="g" hint-placeholder-count="2">
-<p style="margin: 8px 0 6px; font-size: 13px; color: var(--muted)">{{g.title}}</p>
-<div role="group" aria-label="{{g.title}}" style="display: flex; flex-wrap: wrap; gap: 8px">
-<sc-for list="{{g.items}}" as="c" hint-placeholder-count="4">
-<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer; {{c.style}}">{{c.label}}</button>
-</sc-for>
-</div>
-</sc-for>
-<label for="soc" style="display: flex; justify-content: space-between; margin: 18px 0 6px; font-weight: 600"><span>Charge level when inserted</span><span style="font-family: 'JetBrains Mono', monospace">{{socPct}}%</span></label>
-<input id="soc" type="range" min="0" max="100" step="5" value="{{socPct}}" onChange="{{onSoc}}" style="width: 100%; accent-color: var(--accent); height: 28px">
-<div role="group" aria-label="Charge level presets" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px">
-<sc-for list="{{presets}}" as="q" hint-placeholder-count="5">
-<button type="button" onClick="{{q.pick}}" aria-pressed="{{q.on}}" style="min-height: 40px; min-width: 52px; padding: 0 10px; border-radius: 8px; cursor: pointer; font-size: 14px; {{q.style}}">{{q.label}}</button>
-</sc-for>
-</div>
-</div>
-<div style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px">
-<p style="margin: 0 0 10px; font-weight: 600">Three buttons, as on the charger</p>
-<ul style="margin: 0; padding-left: 20px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; font-size: 15px">
-<li><strong style="color: var(--ink)">▲ ▼</strong> pick a slot, move between rows, or change a value while editing.</li>
-<li><strong style="color: var(--ink)">● press</strong> switch views (overview, then two detail pages), edit or confirm a row.</li>
-<li><strong style="color: var(--ink)">● press and hold</strong> with no cells in: System Settings. With cells in: the slot's Task Settings. Inside a menu: back.</li>
-</ul>
-</div>
-<div style="background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px">
-<p style="margin: 0 0 10px; font-weight: 600">Things to explore</p>
-<ol style="margin: 0; padding-left: 20px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; font-size: 15px">
-<li>Insert a NiMH cell and touch nothing: on the custom firmware it starts after three beeps; on stock 2.0.0.6 it waits.</li>
-<li>Insert another and press ▲ during the beeps: it waits for you.</li>
-<li>Set Task to Cycle and try Cycles: 1 to 30 on the custom firmware, steps of 5 on stock.</li>
-<li>Insert a 1.5V Li-ion cell, press ● for its detail page, then switch between 2.0.0.100 and 2.0.0.101.</li>
-<li>Insert a NiMH cell at 75%, then one at 10%, and watch which finishes first.</li>
-<li>Pick an 18650, tap slot 5 and set the current to 3.0 A.</li>
-<li>Remove all cells, hold ●, and switch Theme to Dark.</li>
-</ol>
-</div>
-</div>
-</div>
+<p style="margin: 20px 0 0; font-size: 15px; color: var(--muted)"><strong style="color: var(--ink)">Needs Chrome or Edge on a desktop</strong> — the USB access it uses isn't in Safari, Firefox or on phones. You can't brick it this way: an interrupted flash just leaves the charger in update mode, ready to flash again. Prefer to flash by hand? <a href="#download" style="color: var(--accent); font-weight: 600; text-decoration: none">Download the firmware</a> and use the ISDT updater.</p>
 </div>
 </section>
 
 <section id="release" aria-labelledby="release-h" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px">
 <h2 id="release-h" style="margin: 0 0 28px; font-family: 'Space Grotesk', sans-serif; font-size: 32px; letter-spacing: -0.01em">Release notes</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
-<article style="background: var(--surface); border-radius: 14px; padding: 28px; {{rel101}}">
+<article style="background: var(--surface); border-radius: 14px; padding: 28px; {{rel103}}">
 <p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase">Current release</p>
-<h3 style="margin: 4px 0 16px; font-size: 22px; font-family: 'Space Grotesk', sans-serif">2.0.0.101</h3>
+<h3 style="margin: 4px 0 16px; font-size: 22px; font-family: 'Space Grotesk', sans-serif">2.0.0.103</h3>
+<p style="margin: -8px 0 14px; font-size: 13px; color: var(--muted)">Released 2026-12-14</p>
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px">
-<li><strong>Fix, 1.5V Li-ion charging voltage too high.</strong> On a 12 V supply the charger drove the cell with 6.2 V, above the 5.5 V maximum cell makers specify, which can damage the cell. It now regulates to 5.0 V. On a 5 V supply it reaches about 4.8 V, the supply limit.</li>
+<li><strong>Slot temp. limit.</strong> Set your own slot temperature cut-off, 30–60 °C in steps of 5 (default 60 °C, same as stock). The per-slot reading can run cooler than the cell's real temperature, so the stock 60 °C cut-off may trip later than it should; a lower limit is a precaution until the reading itself is fixed.</li>
+<li><strong>Fan starts at.</strong> Shift the whole fan curve, 30–50 °C in steps of 5 (default 50 °C). Lets the fan kick in earlier if you want it to.</li>
+<li>Everything from 2.0.0.102.</li>
+</ul>
+</article>
+<article style="background: var(--surface); border-radius: 14px; padding: 28px; {{rel102}}">
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase">Release</p>
+<h3 style="margin: 4px 0 16px; font-size: 22px; font-family: 'Space Grotesk', sans-serif">2.0.0.102</h3>
+<p style="margin: -8px 0 14px; font-size: 13px; color: var(--muted)">Released 2026-12-09</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px">
+<li><strong>Fix, NiMH read as Li-ion.</strong> A worn NiMH cell could be misread as Li-ion mid-charge and then driven at Li-ion voltage and current — dangerously high for a NiMH cell. Fixed: a worn NiMH stays NiMH.</li>
+<li><strong>Energy next to capacity, every chemistry.</strong> <code style="font-family: 'JetBrains Mono', monospace; font-size: 14px">+58mAh / +215mWh</code> for every chemistry, not just 1.5V Li-ion. The mWh figure is real power at the contacts, added up over time.</li>
+<li><strong>Internal resistance for more chemistries.</strong> A plain number up to 99.9 Ω for NiMH, Li-ion, LiHv, LiFe and NiZn (was NiMH only, capped at 1 Ω). 1.5V Li-ion is left out: that mode measures the regulator, not the cell.</li>
+<li><strong>Better resistance on fast cells.</strong> Small, quick-charging cells (e.g. 14500) sometimes finished before enough readings were taken, leaving a blank. The charger now waits for a few readings first.</li>
+<li>Everything from 2.0.0.101.</li>
+</ul>
+</article>
+<article style="background: var(--surface); border-radius: 14px; padding: 28px; {{rel101}}">
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase">Release</p>
+<h3 style="margin: 4px 0 16px; font-size: 22px; font-family: 'Space Grotesk', sans-serif">2.0.0.101</h3>
+<p style="margin: -8px 0 14px; font-size: 13px; color: var(--muted)">Released 2026-12-06</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px">
+<li><strong>Fix, 1.5V Li-ion charging voltage too high.</strong> On a 12V supply the charger drove the cell with 6.2V, above the 5.5V maximum cell makers specify, which can damage the cell. It now regulates to 5.0V. On a 5V supply it reaches about 4.8V, the supply limit.</li>
 <li><strong>1.5V Li-ion: the real charging voltage on screen.</strong> The first row reads <code style="font-family: 'JetBrains Mono', monospace; font-size: 14px">1.5V / 4.80V / 0.44A</code>: cell type, real voltage, current. Stock showed a fixed 1.5 V.</li>
 <li><strong>1.5V Li-ion: energy next to capacity.</strong> <code style="font-family: 'JetBrains Mono', monospace; font-size: 14px">+6mAh / +13mWh</code> while charging. The charger adds up real power (voltage × current) all the time, measured at the contacts; it is not mAh multiplied by an assumed 3.7 V.</li>
 <li>Everything from 2.0.0.100.</li>
@@ -396,32 +122,13 @@ button{font:inherit}
 <article style="background: var(--surface); border-radius: 14px; padding: 28px; {{rel100}}">
 <p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase">First release</p>
 <h3 style="margin: 4px 0 16px; font-size: 22px; font-family: 'Space Grotesk', sans-serif">2.0.0.100</h3>
+<p style="margin: -8px 0 14px; font-size: 13px; color: var(--muted)">Released 2026-12-06</p>
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px">
 <li><strong>Cycles 1 to 30 in steps of 1.</strong> Was 5 to 30 in steps of 5.</li>
 <li><strong>Fix, autostart.</strong> Insert a cell and change nothing: after the beeps the program starts. A key press during the beeps still lets you change settings.</li>
 <li><strong>Clearer menu names:</strong> NiMH Predischarge (was Activation Charge, all languages): when on, the charger discharges the cell first when Charge is selected. Disposal (was Destroy, English and Japanese).</li>
-<li><strong>Branding:</strong> Horilka logo and version line.</li>
 </ul>
 </article>
-</div>
-<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
-<div style="background: var(--warnBg); border: 1px solid var(--warnLine); border-radius: 14px; padding: 24px">
-<h3 style="margin: 0 0 12px; font-size: 18px">Known limits</h3>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--muted)">
-<li>1.5V Li-ion cells work on slots 1 to 4 only.</li>
-<li>The mWh value can lag a few seconds behind mAh.</li>
-<li>Stock behaviour, unchanged: the Cycles menu opens on 5; 0.59 A shows for the first 4 to 5 s of a charge; autostart may give the second cell the previous cell's setting.</li>
-<li>A multimeter may read about 0.1 V below the screen on 1.5V Li-ion cells.</li>
-</ul>
-</div>
-<div style="background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px">
-<h3 style="margin: 0 0 12px; font-size: 18px">Not tested yet</h3>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--muted)">
-<li>The mWh energy integration against an external meter.</li>
-<li>A Cycle task with a small count (for example 2) stopping after that many cycles.</li>
-<li>2.0.0.101 was tested on one charger with 1.5V Li-ion cells; other chemistries are unchanged and were not retested.</li>
-</ul>
-</div>
 </div>
 </section>
 
@@ -437,15 +144,12 @@ button{font:inherit}
 </div>
 </sc-for>
 </div>
-<div style="margin-top: 28px; padding: 20px 24px; background: var(--surface2); border-radius: 12px; color: var(--muted)">
-<strong style="color: var(--ink)">Later: Mini 4WD racing.</strong> Per-slot hold voltage (1.10 to 1.65 V), discharge to a target after charging, pair voltage, and internal resistance side by side for cell matching. These come last, after a safety review.
-</div>
 </div>
 </section>
 
 <section id="download" aria-labelledby="download-h" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px">
 <h2 id="download-h" style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 32px; letter-spacing: -0.01em">Downloads</h2>
-<p style="margin: 0 0 28px; color: var(--muted); max-width: 760px">All versions are free. Pick one, rename the file to <code style="font-family: 'JetBrains Mono', monospace; font-size: 14px">Firmware.fwd</code> and flash it with the ISDT updater. To go back, flash the original ISDT 2.0.0.6 file. Flash at your own risk.</p>
+<p style="margin: 0 0 28px; color: var(--muted); max-width: 760px">All versions are free. Each download is a zip with the firmware and its release notes. Unzip it, rename the <code style="font-family: 'JetBrains Mono', monospace; font-size: 14px">.fwd</code> file to <code style="font-family: 'JetBrains Mono', monospace; font-size: 14px">Firmware.fwd</code>, and flash it with the ISDT updater. To go back, flash the original ISDT 2.0.0.6 file. Flash at your own risk.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
 <sc-for list="{{dl}}" as="d" hint-placeholder-count="3">
 <article style="background: var(--surface); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px; {{d.style}}">
@@ -457,10 +161,9 @@ button{font:inherit}
 <code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted); word-break: break-all">{{d.file}}</code>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-if value="{{d.hasDl}}" hint-placeholder-val="{{true}}">
-<a href="{{d.href}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; text-decoration: none; font-weight: 600; {{d.btnStyle}}">{{d.btn}}</a>
+<a href="{{d.href}}" download="" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; text-decoration: none; font-weight: 600; {{d.btnStyle}}">{{d.btn}}</a>
 <a href="https://ko-fi.com/horilka" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line2); color: var(--ink); text-decoration: none; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M11 3v2M14 3v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Ko-fi</a>
 </sc-if>
-<button type="button" onClick="{{d.pick}}" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line2); background: transparent; color: var(--ink); cursor: pointer">{{d.pickLabel}}</button>
 </div>
 </article>
 </sc-for>
@@ -472,10 +175,6 @@ button{font:inherit}
 <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 14px">
 <details style="padding: 18px 24px; border-bottom: 1px solid var(--line)"><summary style="font-weight: 600">Is this an official ISDT update?</summary><p style="margin: 10px 0 0; color: var(--muted)">No. It is an independent modification of ISDT's 2.0.0.6 firmware and is not supported by ISDT.</p></details>
 <details style="padding: 18px 24px; border-bottom: 1px solid var(--line)"><summary style="font-weight: 600">Can I go back to stock?</summary><p style="margin: 10px 0 0; color: var(--muted)">Yes. Flash the original ISDT 2.0.0.6 file with the ISDT updater.</p></details>
-<details style="padding: 18px 24px; border-bottom: 1px solid var(--line)"><summary style="font-weight: 600">The charge starts at 0.59 A even though I set 1 A</summary><p style="margin: 10px 0 0; color: var(--muted)">That is stock behaviour for the first 4 to 5 seconds of a charge. The set current follows.</p></details>
-<details style="padding: 18px 24px; border-bottom: 1px solid var(--line)"><summary style="font-weight: 600">My second cell started with the first cell's settings</summary><p style="margin: 10px 0 0; color: var(--muted)">Autostart uses the last program of that slot group. Press a key during the beeps to change it before it starts.</p></details>
-<details style="padding: 18px 24px; border-bottom: 1px solid var(--line)"><summary style="font-weight: 600">My 1.5V Li-ion cell isn't detected in slot 5 or 6</summary><p style="margin: 10px 0 0; color: var(--muted)">Use slots 1 to 4. The voltage loop does not cover slots 5 and 6 yet.</p></details>
-<details style="padding: 18px 24px; border-bottom: 1px solid var(--line)"><summary style="font-weight: 600">My multimeter reads 4.7 V but the screen says 4.8 V</summary><p style="margin: 10px 0 0; color: var(--muted)">A difference of about 0.1 V has been seen and is not explained yet. It may come from where the meter touches, contact resistance or the charger's calibration.</p></details>
 <details style="padding: 18px 24px; border-bottom: 1px solid var(--line)"><summary style="font-weight: 600">Does it cost anything?</summary><p style="margin: 10px 0 0; color: var(--muted)">No. The firmware is free: no price, no account, no credits. If it saved your cells and you want to say thanks, you can <a href="https://ko-fi.com/horilka" target="_blank" rel="noopener">buy me a coffee on Ko-fi</a>. Entirely optional.</p></details>
 <details style="padding: 18px 24px"><summary style="font-weight: 600">How do I report a bug or become a tester?</summary><p style="margin: 10px 0 0; color: var(--muted)">Post in the C4 EVO thread on BudgetLightForum. See <a href="#contact">Contact</a> below.</p></details>
 </div>
@@ -486,20 +185,20 @@ button{font:inherit}
 <div style="flex: 1 1 480px">
 <h2 id="contact-h" style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 28px">Contact</h2>
 <p style="margin: 0; color: var(--muted)">Questions, bug reports and tester sign-ups all go to the C4 EVO thread on BudgetLightForum.</p>
-<p style="margin: 10px 0 0; color: var(--muted)">The firmware is free. If it saved your cells, you can buy me a coffee on Ko-fi. Entirely optional.</p>
+<p style="margin: 10px 0 0; color: var(--muted)">The firmware is free. If you like it, you can buy me a coffee on Ko-fi. Entirely optional.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <a href="https://budgetlightforum.com/t/new-isdt-c4-evo-custom-firmware-lets-fix-the-bugs/236646/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; background: var(--accent); color: var(--accentInk); border-radius: 10px; text-decoration: none; font-weight: 600">Open the BLF thread
 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
-<a href="https://ko-fi.com/horilka" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; background: transparent; color: var(--ink); border: 1px solid var(--line2); border-radius: 10px; text-decoration: none; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M11 3v2M14 3v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Support on Ko-fi</a>
+<a href="https://ko-fi.com/horilka" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; background: transparent; color: var(--ink); border: 1px solid var(--line2); border-radius: 10px; text-decoration: none; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M11 3v2M14 3v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Support me on Ko-fi</a>
 </div>
 </div>
 </section>
 
 <footer style="background: #070A0C; color: #B7C1BC; font-size: 14px; border-top: 1px solid var(--line)">
 <div style="max-width: 1160px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between">
-<span><strong style="color: #FFFFFF; font-family: 'Space Grotesk', sans-serif">Horilka Custom Firmware</strong> · unofficial firmware for the ISDT C4 EVO. Not affiliated with ISDT. Use at your own risk.</span>
-<span>Free to use · <a href="https://budgetlightforum.com/t/new-isdt-c4-evo-custom-firmware-lets-fix-the-bugs/236646/" target="_blank" rel="noopener" style="color: #8FE9CC">Contact on BudgetLightForum</a> · <a href="https://ko-fi.com/horilka" target="_blank" rel="noopener" style="color: #8FE9CC">Support on Ko-fi</a></span>
+<span><strong style="color: #FFFFFF; font-family: 'Space Grotesk', sans-serif">Horilka Custom Firmware</strong> · unofficial firmware for the ISDT C4 EVO. Use at your own risk.</span>
+<span>Free to use · <a href="https://budgetlightforum.com/t/new-isdt-c4-evo-custom-firmware-lets-fix-the-bugs/236646/" target="_blank" rel="noopener" style="color: #8FE9CC">Contact on BudgetLightForum</a> · <a href="https://ko-fi.com/horilka" target="_blank" rel="noopener" style="color: #8FE9CC">Support me on Ko-fi</a></span>
 </div>
 </footer>
 </div>
@@ -518,14 +217,19 @@ const CELLS = [
 const GROUP = { v: [0, 1, 2, 3], h: [4, 5] };
 function layOf(st) { return st.slots[4].status !== 'empty' || st.slots[5].status !== 'empty' ? 'h' : 'v'; }
 const VERS = {
-  stock: { id: 'stock', num: '2.0.0.6', tag: 'ISDT stock', label: 'Stock 2.0.0.6', name: 'ISDT 2.0.0.6', os: 'OS-2.0.0.6', status: 'Original, rollback target', file: 'Firmware_ISDT_2_0_0_6.fwd', cycles: 5, autostart: false, destroy: 'Destroy', act: 'Activation Charge', loop: false, energy: false, logo: 'V2.0' },
-  '100': { id: '100', num: '2.0.0.100', tag: 'Horilka', label: 'Horilka 2.0.0.100', name: 'Horilka 2.0.0.100', os: 'OS-2.0.0.100-Horilka', status: 'Previous release', file: 'Firmware_HRK_2_0_0_100.fwd', cycles: 1, autostart: true, destroy: 'Disposal', act: 'NiMH Predischarge', loop: false, energy: false, logo: 'Horilka' },
-  '101': { id: '101', num: '2.0.0.101', tag: 'Horilka · latest', label: 'Horilka 2.0.0.101', name: 'Horilka 2.0.0.101', os: 'OS-2.0.0.101-Horilka', status: 'Current release', file: 'Firmware_HRK_2_0_0_101.fwd', cycles: 1, autostart: true, destroy: 'Disposal', act: 'NiMH Predischarge', loop: true, energy: true, logo: 'Horilka' }
+  stock: { id: 'stock', num: '2.0.0.6', date: '—', tag: 'ISDT stock', label: 'Stock 2.0.0.6', name: 'ISDT 2.0.0.6', os: 'OS-2.0.0.6', status: 'Original, rollback target', file: 'Firmware_ISDT_2_0_0_6.fwd', cycles: 5, autostart: false, destroy: 'Destroy', act: 'Activation Charge', loop: false, energy: false, energyAll: false, resAll: false, tempFan: false, logo: 'V2.0' },
+  '100': { id: '100', num: '2.0.0.100', date: '2026-12-06', tag: 'Horilka', label: 'Horilka 2.0.0.100', name: 'Horilka 2.0.0.100', os: 'OS-2.0.0.100-Horilka', status: 'Earlier release', file: 'Horilka_2.0.0.100.zip', cycles: 1, autostart: true, destroy: 'Disposal', act: 'NiMH Predischarge', loop: false, energy: false, energyAll: false, resAll: false, tempFan: false, logo: 'Horilka' },
+  '101': { id: '101', num: '2.0.0.101', date: '2026-12-06', tag: 'Horilka', label: 'Horilka 2.0.0.101', name: 'Horilka 2.0.0.101', os: 'OS-2.0.0.101-Horilka', status: 'Earlier release', file: 'Horilka_2.0.0.101.zip', cycles: 1, autostart: true, destroy: 'Disposal', act: 'NiMH Predischarge', loop: true, energy: true, energyAll: false, resAll: false, tempFan: false, logo: 'Horilka' },
+  '102': { id: '102', num: '2.0.0.102', date: '2026-12-09', tag: 'Horilka', label: 'Horilka 2.0.0.102', name: 'Horilka 2.0.0.102', os: 'OS-2.0.0.102-Horilka', status: 'Previous release', file: 'Horilka_2.0.0.102.zip', cycles: 1, autostart: true, destroy: 'Disposal', act: 'NiMH Predischarge', loop: true, energy: true, energyAll: true, resAll: true, tempFan: false, logo: 'Horilka' },
+  '103': { id: '103', num: '2.0.0.103', date: '2026-12-14', tag: 'Horilka · latest', label: 'Horilka 2.0.0.103', name: 'Horilka 2.0.0.103', os: 'OS-2.0.0.103-Horilka', status: 'Current release', file: 'Horilka_2.0.0.103.zip', cycles: 1, autostart: true, destroy: 'Disposal', act: 'NiMH Predischarge', loop: true, energy: true, energyAll: true, resAll: true, tempFan: true, logo: 'Horilka' }
 };
-const VER_ORDER = ['stock', '100', '101'];
+const VER_ORDER = ['stock', '100', '101', '102', '103'];
 const CHEMS = ['Auto', 'NiMH', 'NiZn', 'LiIon', 'LiFe', 'LiHv', '1.5V LiIon'];
 const RATED = { LiIon: '3.7V', NiMH: '1.2V', NiZn: '1.5V', LiFe: '3.2V', LiHv: '3.8V', '1.5V LiIon': '1.5V' };
 const COND = { LiIon: '4.20V', NiMH: '-Δ10mV', NiZn: '1.90V', LiFe: '3.65V', LiHv: '4.35V', '1.5V LiIon': 'Auto', Auto: 'Auto' };
+const RES = { NiMH: '0.03Ω', LiIon: '0.09Ω', LiFe: '0.07Ω', NiZn: '0.05Ω', LiHv: '0.09Ω' };
+const TEMP_OPTS = ['30°C', '35°C', '40°C', '45°C', '50°C', '55°C', '60°C'];
+const FAN_OPTS = ['30°C', '35°C', '40°C', '45°C', '50°C'];
 const ALL_TASKS = ['Charge', 'Discharge', 'Storage', 'Cycle', 'Analyse', 'Activate', 'Destroy'];
 const TASK_COL = { Charge: '#F26B2A', Storage: '#4D5FB3', Discharge: '#E8457C', Analyse: '#7A54B0', Activate: '#1FA38A', Destroy: '#E5484D', Cycle: '#29A9D6' };
 const LANGS = ['简体中文', 'English', '繁體中文', 'Français', 'Deutsch', 'Italiano', '日本語', 'Español'];
@@ -558,7 +262,9 @@ const P = {
   ring: 'M8 3.5a4.5 4.5 0 1 0 .01 0',
   clock: 'M8 3a5 5 0 1 0 .01 0 M8 5.5V8l2 1.5',
   bars: 'M5 4v8 M8 4v8 M11 4v8',
-  bubble: 'M3 4h10v6H7l-3 2.5V10H3z'
+  bubble: 'M3 4h10v6H7l-3 2.5V10H3z',
+  thermo: 'M6.5 9.3V4a1.5 1.5 0 0 1 3 0v5.3a3 3 0 1 1-3 0z M8 6.5v3',
+  fan: 'M8 8c0-2 .6-3.6 2-3.6S11.4 6 10 7 M8 8c2 0 3.6 .6 3.6 2S10 11.4 9 10 M8 8c0 2-.6 3.6-2 3.6S4.6 10 6 9 M8 8c-2 0-3.6-.6-3.6-2S6 4.6 7 6'
 };
 const SYS = [
   { key: 'volume', label: 'Volume', icon: P.volume, opts: ['Off', 'Low', 'Middle', 'High'] },
@@ -571,7 +277,7 @@ const SYS = [
   { key: 'saver', label: 'Screensaver', icon: P.moon, opts: ['On', 'Off'] },
   { key: 'lang', label: 'Language', icon: P.globe, opts: LANGS }
 ];
-const SYS_DEFAULT = { volume: 'Middle', tone: 'Single', backlight: 'High', theme: 'Dark', caplim: 'Off', pre: 'Off', cycdisp: 'Off', saver: 'On', lang: 'English' };
+const SYS_DEFAULT = { volume: 'Middle', tone: 'Single', backlight: 'High', theme: 'Dark', caplim: 'Off', slottemp: '60°C', fanstart: '50°C', pre: 'Off', cycdisp: 'Off', saver: 'On', lang: 'English' };
 const DIS = { Discharge: 1, Destroy: 1 };
 const COUNTS = { Analyse: 1, Activate: 3 };
 
@@ -617,7 +323,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = {
-      light: !!props.startLight, darkScheme: 0, lightScheme: 0, cellPick: 0, socPick: 0.3, layout: 'v', notice: '', okHeld: false, ver: '101',
+      light: !!props.startLight, darkScheme: 0, lightScheme: 0, cellPick: 0, socPick: 0.3, layout: 'v', notice: '', okHeld: false, ver: '103',
       screen: 'standby', sel: 0, cursor: 0, editing: false, sysCursor: 0,
       slots: [newSlot(), newSlot(), newSlot(), newSlot(), newSlot(), newSlot()],
       sys: { ...SYS_DEFAULT }
@@ -711,7 +417,14 @@ class Component extends DCLogic {
   }
   sysRows(sys) {
     const V = VERS[this.state.ver];
-    const rows = SYS.map((d) => ({ label: d.key === 'pre' ? V.act : d.label, icon: d.icon, value: sys[d.key], f: (x, dir) => ({ ...x, [d.key]: shift(d.opts, x[d.key], dir) }) }));
+    const defs = SYS.slice();
+    if (V.tempFan) {
+      const i = defs.findIndex((d) => d.key === 'caplim');
+      defs.splice(i + 1, 0,
+        { key: 'slottemp', label: 'Slot temp. limit', icon: P.thermo, opts: TEMP_OPTS },
+        { key: 'fanstart', label: 'Fan starts at', icon: P.fan, opts: FAN_OPTS });
+    }
+    const rows = defs.map((d) => ({ label: d.key === 'pre' ? V.act : d.label, icon: d.icon, value: sys[d.key], f: (x, dir) => ({ ...x, [d.key]: shift(d.opts, x[d.key], dir) }) }));
     rows.push({ label: 'System info', icon: P.info, value: '', act: 'info' });
     rows.push({ label: 'Restore', icon: P.restore, value: '', act: 'restore' });
     rows.push({ label: 'Back', icon: P.back, value: '', act: 'back' });
@@ -877,7 +590,8 @@ class Component extends DCLogic {
     else if (sel.status === 'error') title = 'Error -- ' + chemOf(sel);
     else if (sel.status === 'running') title = (total && !li15 ? taskWord + ' ' + sel.cyc + '/' + total : taskWord) + ' -- ' + chemOf(sel).replace('1.5V LiIon', '1.5V LiIon');
     const vaText = !live ? '--' : li15 ? (V.loop ? '1.5V / ' + sel.v.toFixed(2) + 'V / ' + sel.a.toFixed(2) + 'A' : '1.50V / ' + sel.a.toFixed(2) + 'A') : sel.v.toFixed(2) + 'V / ' + sel.a.toFixed(2) + 'A';
-    const capText = !live ? '--' : li15 && V.energy ? sign + Math.round(sel.mah) + 'mAh / ' + sign + Math.round(sel.mwh) + 'mWh' : sign + Math.round(sel.mah) + 'mAh';
+    const showEnergy = li15 ? V.energy : V.energyAll;
+    const capText = !live ? '--' : showEnergy ? sign + Math.round(sel.mah) + 'mAh / ' + sign + Math.round(sel.mwh) + 'mWh' : sign + Math.round(sel.mah) + 'mAh';
     const timeText = live ? clock(sel.t) : '00:00:00';
     const page2 = st.screen === 'detail2';
     const rows = [
@@ -886,7 +600,9 @@ class Component extends DCLogic {
       { ic: P.clock, col: '#2E7CD6', text: timeText }
     ];
     if (page2) {
-      rows.push({ ic: P.bars, col: '#1FA38A', text: live ? (29 + Math.min(8, Math.floor(sel.t / 8))) + '°C / ' + (li15 ? '--' : '32') + 'mΩ' : '--' });
+      const chemNow = chemOf(sel);
+      const resStr = li15 ? '--' : V.resAll ? (RES[chemNow] || '--') : (chemNow === 'NiMH' ? '0.03Ω' : '--');
+      rows.push({ ic: P.bars, col: '#1FA38A', text: live ? (29 + Math.min(8, Math.floor(sel.t / 8))) + '°C / ' + resStr : '--' });
       rows.push({ ic: P.bubble, col: '#F26B2A', text: '12.0V / ' + (live ? (sel.v * sel.a * 1.15).toFixed(1) : '0.0') + 'W / 34°C' });
     }
     const hist = (sel.hist.length ? sel.hist : [0]).map((h) => ({ s: 'height: ' + Math.round(h * 100) + '%' }));
@@ -901,7 +617,7 @@ class Component extends DCLogic {
       let tag = '', tagStyle = '';
       if (sel.status === 'countdown') {
         const b = Math.min(3, Math.floor(sel.cd / 3) + 1);
-        tag = sel.paused ? 'Paused' : sel.cd >= 10 ? 'Press Start' : '♪'.repeat(b);
+        tag = sel.paused ? 'Paused' : !V.autostart ? 'Press Start' : sel.cd >= 10 ? 'Press Start' : '♪'.repeat(b);
         tagStyle = 'color: #E58A00; font-weight: 700';
       }
       list = {
@@ -980,33 +696,41 @@ class Component extends DCLogic {
     const hiCol = 'background: var(--accentSoft)';
     const colHeads = VER_ORDER.map((k) => ({ t: VERS[k].label, style: st.ver === k ? hiCol + '; color: var(--accent)' : '' }));
     const CH = [
-      ['Autostart after inserting a cell', 'Beeps, then waits on Task Settings until you press Start', 'Starts after the beeps; a key press during the beeps lets you change settings', 'Same as 2.0.0.100'],
-      ['Cycle count', '5 to 30, in steps of 5', '1 to 30, in steps of 1', 'Same as 2.0.0.100'],
-      ['1.5V Li-ion output', 'Fixed setting: about 6.2 V on a 12 V supply', 'Same as stock', 'Regulated to 5.0 V (about 4.8 V on a 5 V supply), slots 1 to 4'],
-      ['1.5V Li-ion screen', 'A fixed 1.5 V reading', 'Same as stock', '1.5V / 4.80V / 0.44A'],
-      ['Energy (mWh)', 'Not shown', 'Not shown', 'Next to mAh for 1.5V Li-ion cells'],
-      ['Menu names', 'Activation Charge, Destroy', 'NiMH Predischarge, Disposal', 'Same as 2.0.0.100'],
-      ['Branding', 'V2.0 logo, OS-2.0.0.6', 'Horilka logo, OS-2.0.0.100-Horilka', 'Horilka logo, OS-2.0.0.101-Horilka']
+      ['Autostart after inserting a cell', 'Just waits on the settings screen until you press Start', 'Starts on its own after a few beeps; a key press during the beeps lets you change settings', 'Same as 2.0.0.100', 'Same as 2.0.0.100', 'Same as 2.0.0.100'],
+      ['Cycle count', '5 to 30, in steps of 5', '1 to 30, in steps of 1', 'Same as 2.0.0.100', 'Same as 2.0.0.100', 'Same as 2.0.0.100'],
+      ['1.5V Li-ion output', 'Fixed setting: about 6.2 V on a 12 V supply', 'Same as stock', 'Regulated to 5.0 V (about 4.8 V on a 5 V supply), slots 1 to 4', 'Same as 2.0.0.101', 'Same as 2.0.0.101'],
+      ['1.5V Li-ion screen', 'A fixed 1.5 V reading', 'Same as stock', '1.5V / 4.80V / 0.44A', 'Same as 2.0.0.101', 'Same as 2.0.0.101'],
+      ['Energy (mWh)', 'Not shown', 'Not shown', 'Next to mAh for 1.5V Li-ion cells', 'Next to mAh for every chemistry', 'Same as 2.0.0.102'],
+      ['Internal resistance', 'NiMH only, capped at 1 Ω', 'Same as stock', 'Same as stock', 'Plain number up to 99.9 Ω for NiMH, Li-ion, LiHv, LiFe and NiZn', 'Same as 2.0.0.102'],
+      ['NiMH read as Li-ion', 'A worn NiMH cell can be misread as Li-ion mid-charge and driven too hard', 'Same as stock', 'Same as stock', 'Fixed: a worn NiMH stays NiMH', 'Same as 2.0.0.102'],
+      ['Slot temperature cut-off', 'Fixed at 60 °C', 'Same as stock', 'Same as stock', 'Same as stock', 'Set your own, 30–60 °C in steps of 5 (default 60)'],
+      ['Fan start point', 'Fixed temperature points', 'Same as stock', 'Same as stock', 'Same as stock', 'Shift the whole curve, 30–50 °C in steps of 5 (default 50)'],
+      ['Menu names', 'Activation Charge, Destroy', 'NiMH Predischarge, Disposal', 'Same as 2.0.0.100', 'Same as 2.0.0.100', 'Same as 2.0.0.100'],
+      ['Branding', 'V2.0 logo, OS-2.0.0.6', 'Horilka logo, OS-2.0.0.100-Horilka', 'Horilka logo, OS-2.0.0.101-Horilka', 'Horilka logo, OS-2.0.0.102-Horilka', 'Horilka logo, OS-2.0.0.103-Horilka']
     ];
     const changeRows = CH.map((r) => ({ area: r[0], cells: VER_ORDER.map((k, i) => ({ t: r[i + 1], style: st.ver === k ? hiCol + '; color: var(--ink)' : 'color: var(--muted)' })) }));
     const picked = 'border: 2px solid var(--accent)';
     const plain = 'border: 1px solid var(--line)';
     const DLN = {
       stock: { note: 'The original ISDT firmware. Use it to go back to stock: get it from ISDT with their updater.', badge: 'Rollback', btn: '', href: '' },
-      '100': { note: 'Cycles 1 to 30, autostart restored, clearer menu names, Horilka branding.', badge: 'Previous', btn: 'Download', href: '#download' },
-      '101': { note: 'Everything in 2.0.0.100, plus 1.5V Li-ion charging at 5.0 V, real readings and mWh.', badge: 'Latest', btn: 'Download', href: '#download' }
+      '100': { note: 'Cycles 1 to 30, autostart restored, clearer menu names, Horilka branding.', badge: 'First', btn: 'Download', href: 'downloads/Horilka_2.0.0.100.zip' },
+      '101': { note: 'Everything in 2.0.0.100, plus 1.5V Li-ion charging at 5.0V, real readings and mWh.', badge: 'Older', btn: 'Download', href: 'downloads/Horilka_2.0.0.101.zip' },
+      '102': { note: 'Everything in 2.0.0.101, plus capacity, energy (mWh) and internal resistance for every chemistry, and a NiMH safety fix.', badge: 'Previous', btn: 'Download', href: 'downloads/Horilka_2.0.0.102.zip' },
+      '103': { note: 'Everything in 2.0.0.102, plus a settable slot temperature cut-off and an adjustable fan start point.', badge: 'Latest', btn: 'Download', href: 'downloads/Horilka_2.0.0.103.zip' }
     };
-    const dl = VER_ORDER.slice().reverse().map((k) => ({
+    const dl = VER_ORDER.filter((k) => k !== 'stock').reverse().map((k) => ({
       hasDl: k !== 'stock', name: VERS[k].label, file: VERS[k].file, note: DLN[k].note, badge: DLN[k].badge, btn: DLN[k].btn, href: DLN[k].href,
       style: st.ver === k ? picked : plain,
-      badgeStyle: k === '101' ? 'background: var(--accent); color: var(--accentInk)' : 'background: var(--surface2); color: var(--muted)',
-      btnStyle: k === '101' ? 'background: var(--accent); color: var(--accentInk)' : 'background: transparent; color: var(--ink); border: 1px solid var(--line2)',
+      badgeStyle: k === '103' ? 'background: var(--accent); color: var(--accentInk)' : 'background: var(--surface2); color: var(--muted)',
+      btnStyle: k === '103' ? 'background: var(--accent); color: var(--accentInk)' : 'background: transparent; color: var(--ink); border: 1px solid var(--line2)',
       pickLabel: st.ver === k ? 'Exploring this version' : 'Explore this version',
       pick: () => this.setVer(k)
     }));
     return {
       V, vers: verList, colHeads, changeRows, dl, baysH, presets, socPct, notice: st.notice, vLayer, cellGroups,
+      isStock: st.ver === 'stock', notStock: st.ver !== 'stock',
       onSoc: (e) => this.setState({ socPick: Number(e.target.value) / 100 }),
+      rel103: st.ver === '103' ? picked : plain, rel102: st.ver === '102' ? picked : plain,
       rel101: st.ver === '101' ? picked : plain, rel100: st.ver === '100' ? picked : plain,
       themeVars: st.light ? LIGHT : DARK, isDark: !st.light, isLight: st.light,
       themeLabel: st.light ? 'Switch to dark theme' : 'Switch to light theme',
@@ -1019,15 +743,9 @@ class Component extends DCLogic {
       btnUp: () => this.press('up'), btnDown: () => this.press('down'),
       btnOk: () => this.okClick(), okDown: () => this.okDown(), okUp: () => this.okUp(), okKey: (e) => this.okKey(e),
       roadmap: [
-        'Capacity and energy (mAh and mWh) for every chemistry, not only 1.5V Li-ion',
         'Discharge and capacity test for 1.5V Li-ion cells',
-        'Storage task for Li-ion cells, if missing',
-        'Li-ion detection on slots 1 to 4, if missing',
-        'Review of the thermal and current protections',
         'Fix charge graphs that show as "discharge" for some tasks',
-        'Higher discharge current limits per chemistry, where the hardware allows',
-        'Support for newer cell types',
-        'Finer 0.05 A current steps and a thermal guard setting'
+        'Support for newer cell types'
       ]
     };
   }
