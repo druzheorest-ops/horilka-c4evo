@@ -45,7 +45,7 @@
 </head>
 <body>
   <h1>Horilka C4 Evo Flasher <span style="color:var(--muted);font-weight:400">· Web</span></h1>
-  <div class="sub">ISDT C4 Evo / Kyosho Evo · WebHID (Chrome / Edge) · Release 1.0</div>
+  <div class="sub">ISDT C4 Evo / Kyosho Evo · WebHID (Chrome / Edge) · Release 1.1</div>
 
   <div class="nowebhid panel" id="nowebhid">
     This browser doesn't expose WebHID. Open this page in <b>Chrome</b> or <b>Edge</b> on desktop.
@@ -436,6 +436,36 @@ function markDisconnected(reason){
   transport = null; device = null;
   setDevice(false, reason || "No charger connected");
 }
+// Parse the QueryDevice (0xE1) reply. Byte layout from the reverse-engineered
+// queryDeviceInfo: rx[0]=0xE1, [1..8]=device id, [9..12]=hardware version,
+// [13..16]=bootloader version, [17..20]=application (firmware) version.
+function parseInfo(rx){
+  const ver=(i)=> rx.length>=i+4 ? rx[i]+"."+rx[i+1]+"."+rx[i+2]+"."+rx[i+3] : null;
+  const valid=(i)=> rx.length>=i+4
+    && !(rx[i]===0xFF&&rx[i+1]===0xFF&&rx[i+2]===0xFF&&rx[i+3]===0xFF)
+    && !(rx[i]===0&&rx[i+1]===0&&rx[i+2]===0&&rx[i+3]===0);
+  return { hw: ver(9), app: ver(17), appValid: valid(17) };
+}
+const DEV_NAME = "ISDT C4 Evo / Kyosho Evo";
+// Query the connected charger and show its installed firmware version on the status line.
+async function refreshVersion(){
+  if(!transport) return;
+  try{
+    const rx = await (new Flasher(transport,()=>{},()=>{})).readInfo();
+    const info = parseInfo(rx);
+    if(info.appValid){
+      setDevice(true, DEV_NAME+" — firmware "+info.app);
+      log("Installed firmware: "+info.app, "ok");
+    } else {
+      setDevice(true, DEV_NAME+" — connected (firmware not reported)");
+    }
+    dbg("query raw: "+toHex(rx));
+  }catch(e){
+    // no app-mode reply usually means the charger is sitting in the bootloader
+    setDevice(true, DEV_NAME+" — connected (bootloader)");
+    dbg("version read failed: "+e.message);
+  }
+}
 // Keep the UI honest about the cable: clear state the moment the charger goes away.
 if("hid" in navigator){
   navigator.hid.addEventListener("disconnect", e=>{
@@ -460,6 +490,7 @@ $("btnConnect").onclick = async ()=>{
     if(!d.opened) await d.open();
     markConnected(d);
     log("Charger connected.","ok");
+    refreshVersion();
   }catch(e){ log("Couldn't connect to the charger.","err"); dbg("connect error: "+e.message); }
 };
 
@@ -474,21 +505,14 @@ async function tryAutoConnect(){
       if(!d.opened) await d.open();
       markConnected(d);
       log("Charger connected.","ok");
+      refreshVersion();
     }
   }catch(e){ /* fall back to the Connect button */ }
 }
 
 $("btnInfo").onclick = async ()=>{
-  if(!transport) return;
-  try{
-    const fl = new Flasher(transport, ()=>{}, ()=>{});
-    const rx = await fl.readInfo();
-    log("Charger detected and responding.","ok");
-    dbg("query raw: "+toHex(rx));
-  }catch(e){
-    log("No response from the charger. Check the cable and that batteries are removed.","err");
-    dbg("read info error: "+e.message+(transport.gotAnyInput?"":" (no input report received)"));
-  }
+  if(!transport){ log("Connect the charger first.","warn"); return; }
+  await refreshVersion();
 };
 
 // ---------- firmware load ----------
