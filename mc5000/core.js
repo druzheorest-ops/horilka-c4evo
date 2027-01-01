@@ -6,18 +6,15 @@
   const CHUNK = 196;               // firmware bytes per data packet
   const BASE = 0xC000;             // the firmware's address in the charger
   const LIMIT = 0x78000;           // calibration and settings live from here up; never write them
-  const ID_OFFSET = 0x43841 - BASE;
-  const MODEL = "100214", HW_REV = 2;
-
-  // Only these exact files may be sent. Add a build here once it has been checked.
-  const ALLOWED = {
-    "3dfe64651e61e2e8a3e63a09f6e2035e318af4c6ab2cc6a95b1279449b68f26e":
-      { name: "Official SkyRC 2.02", official: true },
-    "82b55bd8ceb0fe095587dc5487de272cae3ff5624f982863c1d91e4c51c5ce69":
-      { name: "2.02 with the wheel fix (TEST)", official: false },
-    "b82d5f48326aab217d6131d041e453ba6b750323a7945a774886ef3db3a7a46f":
-      { name: "Horilka 2.02-S01", official: false },
+  const MODEL = "100214";
+  // Per hardware revision: where the file keeps its ID block and our version name,
+  // and the SkyRC version our builds are based on. File offset = address - BASE.
+  const REVS = {
+    1: { id: 0x42641 - BASE, name: 0x22174 - BASE, base: "1.83" },
+    2: { id: 0x43841 - BASE, name: 0x2247C - BASE, base: "2.02" },
   };
+  // The charger sends 1.83 as bytes 01 53, so read the bytes as plain decimal, not hex.
+  const verText = (major, minor) => major + "." + String(minor).padStart(2, "0");
 
   const T = { reply: 3000, boot: 5000, kick: 5000, ack: 2000, finish: 10000, restart: 3000, lead: 1000, settle: 3300 };
   const MAX_RETRY = 6;
@@ -63,11 +60,19 @@
     if (i > 0) d.set(img.subarray((i - 1) * CHUNK, i * CHUNK), 4);
     return frame(0x61, d);
   }
-  // Our own builds carry their full name here; SkyRC's files have code in this place.
-  const NAME_AT = 0x2247C - BASE;
-  function nameInFile(img) {
-    const t = String.fromCharCode(...img.subarray(NAME_AT, NAME_AT + 24)).split("\0")[0];
-    return /^\d\.\d\d-Horilka-[SP]\d\d$/.test(t) ? t : "";
+  // Our own builds carry their full name at a per-revision place; SkyRC's files have code there.
+  function nameInFile(img, rev) {
+    const t = String.fromCharCode(...img.subarray(rev.name, rev.name + 24)).split("\0")[0];
+    return /^\d\.\d\d-Horilka-[SP]\d\d(-RC\d+)?$/.test(t) ? t : "";
+  }
+  // Which hardware revision a file is built for, found by where its MC5000 ID block sits.
+  function detectRev(img) {
+    for (const r of [2, 1]) {
+      const c = REVS[r];
+      if (img.length >= c.id + 16 && String.fromCharCode(...img.subarray(c.id, c.id + 6)) === MODEL)
+        return { r, c, id: img.subarray(c.id, c.id + 16) };
+    }
+    return null;
   }
   // The firmware (.bin) out of a release zip. Anything else in there is ignored.
   async function binFromZip(zip) {
@@ -96,25 +101,23 @@
   const packetCount = (img) => Math.ceil(img.length / CHUNK);
 
   async function inspectImage(img) {
-    let hw = null;
-    const errors = [], sha = await sha256(img), known = ALLOWED[sha] || null;
+    const errors = [], sha = await sha256(img);
+    let hw = null, version = "", name = "", base = "";
     if (img.length < 0x1000 || BASE + Math.ceil(img.length / CHUNK) * CHUNK > LIMIT) errors.push("The file size is wrong for an MC5000.");
-    let version = "";
-    if (img.length >= ID_OFFSET + 16) {
+    const d = detectRev(img);
+    if (!d) errors.push("This is not MC5000 firmware: no MC5000 ID block was found in it.");
+    else {
       const dv = new DataView(img.buffer, img.byteOffset, img.byteLength);
       const sp = dv.getUint32(0, true), reset = dv.getUint32(4, true);
       if ((sp >>> 16) < 0x1FFF || (sp >>> 16) > 0x2003 || !(reset & 1) || reset < BASE || reset >= BASE + img.length)
         errors.push("The file does not start like MC5000 firmware.");
-      const id = img.subarray(ID_OFFSET, ID_OFFSET + 16);
-      if (String.fromCharCode(...id.subarray(0, 6)) !== MODEL) errors.push("The file is not marked as MC5000 firmware.");
-      else {
-        version = id[11].toString(16) + "." + id[12].toString(16).padStart(2, "0");
-        hw = id[13] & 15;
-        if (hw !== HW_REV) errors.push("The file is for another hardware revision.");
-      }
-    } else errors.push("The file is too short.");
-    if (!known) errors.push("This exact file is not on this page's list of checked files. If it is a new build, reload the page and try again.");
-    return { ok: errors.length === 0, errors, sha, known, version, name: nameInFile(img), hw, sum: byteSum(img), size: img.length };
+      version = verText(d.id[11], d.id[12]);
+      hw = d.id[13] & 15;                 // the revision the file is built for
+      base = d.c.base;
+      name = nameInFile(img, d.c);
+    }
+    // No allow-list: any valid MC5000 image can load. The charger-to-file revision match is enforced at flash time.
+    return { ok: errors.length === 0, errors, sha, version, name, base, hw, sum: byteSum(img), size: img.length };
   }
 
   // stuck = the charger is (or may be) waiting on its update screen
@@ -168,7 +171,7 @@
       if (f) return {
         name: nameIn(f),
         model: String.fromCharCode(...f.subarray(4, 10)),
-        version: f[15].toString(16) + "." + f[16].toString(16).padStart(2, "0"),
+        version: verText(f[15], f[16]),
         hw: f[17] & 15,
       };
     }
@@ -182,15 +185,16 @@
     if (!info.ok) throw new UpdateError("File refused. " + info.errors.join(" "));
     let stuck = !!opts.resume;
     try {
-      if (opts.resume) say("Resuming: the charger is already on its update screen.");
+      if (opts.resume) {
+        say("Resuming: the charger is already on its update screen.");
+        if (opts.resumeHw == null) throw new UpdateError("Resume does not know this charger's hardware revision. Reconnect the charger normally, or confirm the revision first. Nothing was sent.");
+        if (opts.resumeHw !== info.hw) throw new UpdateError(`Resume is set for hardware revision ${opts.resumeHw}, but the loaded file is for revision ${info.hw}. Nothing was sent.`);
+      }
       else {
         const id = await identify(s);
         if (!id) throw new UpdateError("The charger did not say what it is, so nothing was sent.");
         if (id.model !== MODEL) throw new UpdateError(`This is model ${id.model}, not an MC5000. Nothing was sent.`);
-        if (id.hw !== info.hw) {
-          if (!opts.hwOverride) throw new UpdateError(`This charger reports hardware revision ${id.hw}; the file is for revision ${info.hw}. Nothing was sent.`);
-          say(`HARDWARE CHECK OVERRIDDEN: the charger reports revision ${id.hw}, the file is for revision ${info.hw}.`);
-        }
+        if (id.hw !== info.hw) throw new UpdateError(`This charger reports hardware revision ${id.hw}; the file is for revision ${info.hw}. Nothing was sent.`);
         say(`MC5000 found: firmware ${fullVersion(id)}, hardware ${id.hw}.`);
 
         let r = null;
@@ -258,5 +262,5 @@
     }
   }
 
-  root.MC5000 = { CHUNK, BASE, MODEL, HW_REV, ALLOWED, T, frame, Parser, packet, packetCount, nameInFile, binFromZip, byteSum, sha256, toHex, inspectImage, Session, UpdateError, identify, fullVersion, update };
+  root.MC5000 = { CHUNK, BASE, MODEL, REVS, detectRev, T, frame, Parser, packet, packetCount, nameInFile, binFromZip, byteSum, sha256, toHex, inspectImage, Session, UpdateError, identify, fullVersion, update };
 })(typeof window !== "undefined" ? window : globalThis);
